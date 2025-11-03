@@ -1,0 +1,171 @@
+.crime-alert-card {
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: var(--spacing-lg);
+  transition: all var(--transition-base);
+  animation: slideInUp var(--transition-base);
+}
+
+.crime-alert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.crime-alert-card.priority-critical {
+  border-left: 4px solid var(--status-critical);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, transparent 100%);
+}
+
+.crime-alert-card.priority-high {
+  border-left: 4px solid var(--status-high);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.05) 0%, transparent 100%);
+}
+
+.crime-alert-card.priority-medium {
+  border-left: 4px solid var(--status-medium);
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.05) 0%, transparent 100%);
+}
+
+.crime-alert-card.priority-low {
+  border-left: 4px solid var(--status-low);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, transparent 100%);
+}
+
+.crime-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.crime-type {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.crime-type h4 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.crime-alert-card.priority-critical .crime-type {
+  color: var(--status-critical);
+}
+
+.crime-alert-card.priority-high .crime-type {
+  color: var(--status-high);
+}
+
+.crime-alert-card.priority-medium .crime-type {
+  color: var(--status-medium);
+}
+
+.crime-alert-card.priority-low .crime-type {
+  color: var(--status-low);
+}
+
+.crime-status {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.crime-status.status-new {
+  background-color: rgba(6, 182, 212, 0.1);
+  color: var(--primary-accent);
+}
+
+.crime-status.status-assigned {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: var(--primary-blue);
+}
+
+.crime-status.status-in-progress {
+  background-color: rgba(249, 115, 22, 0.1);
+  color: var(--status-high);
+}
+
+.crime-status.status-resolved {
+  background-color: rgba(34, 197, 94, 0.1);
+  color: var(--status-low);
+}
+
+.crime-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 0 var(--spacing-md) 0;
+  line-height: 1.5;
+}
+
+.crime-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.crime-detail {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.crime-detail svg {
+  flex-shrink: 0;
+}
+
+.crime-actions {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.action-btn {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.action-btn.primary {
+  background-color: var(--primary-accent);
+  color: white;
+}
+
+.action-btn.primary:hover {
+  background-color: #06b6d4;
+  transform: translateY(-1px);
+}
+
+.action-btn.secondary {
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.action-btn.secondary:hover {
+  background-color: var(--border-light);
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .crime-alert-card {
+    padding: var(--spacing-md);
+  }
+
+  .crime-actions {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,63 @@
+body, html, #root { height: 100%; width: 100%; }
+
+.officers-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100vh;
+}
+.officers-body {
+  display: flex;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 560px;
+  height: 100%;
+}
+.officers-map {
+  flex: 1 1 0;
+  min-width: 350px;
+  height: 560px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: #232847;
+}
+.officers-side {
+  min-width: 320px;
+  max-width: 480px;
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.roster th, .roster td {
+  padding: 10px 8px;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 15px;
+}
+.roster th:last-child, .roster td:last-child {
+  text-align: right;
+}
+.status-badge.on_duty {
+  background: rgba(34,197,94,0.12);
+  border: 1px solid #16a34a;
+  color: #16a34a;
+  font-weight: 600;
+}
+.status-badge.on_assignment {
+  background: rgba(99,102,241,0.12);
+  border: 1px solid #7c3aed;
+  color: #7c3aed;
+  font-weight: 600;
+}
+.status-badge.off_duty {
+  background: rgba(148,163,184,0.10);
+  border: 1px solid #64748b;
+  color: #64748b;
+  font-weight: 600;
+}
+@media (max-width: 1000px) {
+  .officers-body { flex-direction: column; }
+  .officers-map { height: 420px; }
+  .officers-side { width: 100%; min-width: 0; }
+}

@@ -1,0 +1,223 @@
+.dashboard {
+  width: 100%;
+}
+
+.dashboard-header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.dashboard-header h1 {
+  font-size: 32px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.dashboard-subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+}
+
+.alerts-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.alert-filter-buttons {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.filter-btn {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background-color: var(--primary-accent);
+  color: white;
+  border-color: var(--primary-accent);
+}
+
+.crime-alerts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.stat-box {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: var(--spacing-lg);
+  transition: all var(--transition-fast);
+}
+
+.stat-box:hover {
+  border-color: var(--primary-accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-lg);
+}
+
+.stat-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.stat-badge {
+  background-color: var(--primary-accent);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hotspot-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.hotspot-item {
+  display: grid;
+  grid-template-columns: 1fr 120px 50px;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.hotspot-bar {
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary-accent) 0%, var(--primary-blue) 100%);
+  border-radius: 3px;
+  grid-column: 1;
+}
+
+.hotspot-name {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.hotspot-count {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  text-align: right;
+}
+
+.case-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.distribution-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: 14px;
+}
+
+.distribution-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.distribution-dot.critical {
+  background-color: var(--status-critical);
+}
+
+.distribution-dot.high {
+  background-color: var(--status-high);
+}
+
+.distribution-dot.medium {
+  background-color: var(--status-medium);
+}
+
+.distribution-dot.low {
+  background-color: var(--status-low);
+}
+
+.distribution-item > span:nth-child(2) {
+  flex: 1;
+  color: var(--text-secondary);
+}
+
+.distribution-item .count {
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  .crime-alerts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .alert-filter-buttons {
+    width: 100%;
+    overflow-x: auto;
+  }
+}

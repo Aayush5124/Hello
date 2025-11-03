@@ -1,0 +1,112 @@
+.kpi-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: var(--spacing-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.kpi-card:hover {
+  border-color: var(--primary-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.kpi-card.kpi-critical {
+  border-left: 4px solid var(--status-critical);
+}
+
+.kpi-card.kpi-critical .kpi-icon {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--status-critical);
+}
+
+.kpi-card.kpi-accent {
+  border-left: 4px solid var(--primary-accent);
+}
+
+.kpi-card.kpi-accent .kpi-icon {
+  background-color: rgba(6, 182, 212, 0.1);
+  color: var(--primary-accent);
+}
+
+.kpi-card.kpi-success {
+  border-left: 4px solid var(--status-low);
+}
+
+.kpi-card.kpi-success .kpi-icon {
+  background-color: rgba(34, 197, 94, 0.1);
+  color: var(--status-low);
+}
+
+.kpi-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kpi-content {
+  flex: 1;
+}
+
+.kpi-title {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.kpi-value-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-md);
+}
+
+.kpi-value {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.kpi-change {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.kpi-change.positive {
+  background-color: rgba(34, 197, 94, 0.1);
+  color: var(--status-low);
+}
+
+.kpi-change.negative {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--status-critical);
+}
+
+@media (max-width: 768px) {
+  .kpi-card {
+    padding: var(--spacing-md);
+  }
+
+  .kpi-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .kpi-value {
+    font-size: 22px;
+  }
+}
